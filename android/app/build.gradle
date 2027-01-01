@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.globalsponsorship.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.globalsponsorship.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+}
+
+def copyWebAssets = tasks.register('copyWebAssets', Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html'
+        include 'manifest.webmanifest'
+        include 'sw.js'
+        include 'icons/**'
+    }
+    into layout.projectDirectory.dir('src/main/assets/public')
+}
+
+tasks.named('preBuild').configure {
+    dependsOn copyWebAssets
+}

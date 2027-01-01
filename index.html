@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Global Sponsorship">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Global Sponsorship Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -344,7 +351,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="eyebrow reveal">Contacto</div>
       <h2 class="reveal" style="margin-top:24px">Grow your<br><em>sponsorship.</em></h2>
       <div class="cta-row reveal">
-        <a class="magnet" id="magnet" href="https://www.linkedin.com/company/global-sponsorg/" target="_blank" rel="noopener" data-hover>LinkedIn</a>
+        <a class="magnet" id="magnet" href="https://www.facebook.com/GlobalSponsorshipAF" target="_blank" rel="noopener" data-hover>LinkedIn</a>
         <div class="mail"><code id="mail">tamara@globalsponsorg.com</code><button class="copy" id="copy" type="button">COPIAR</button></div>
       </div>
     </div>
@@ -361,7 +368,6 @@ const doc = document.documentElement;
 doc.classList.add('js');
 // El movimiento ambiental queda siempre activo (el celular puede tener "reducir movimiento" por ahorro de batería);
 // con esa preferencia solo se quitan la inclinación de la cinta y el tilt 3D.
-const reduce = false;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
 const $ = s => document.querySelector(s);
@@ -450,13 +456,13 @@ function draw(t){
     cx.fillStyle = c.flash ? `rgba(255,255,255,${a})` : `rgba(${c.p>3?'255,210,63':'140,170,255'},${Math.max(a,.05)})`;
     cx.beginPath(); cx.arc(px,py,c.r*(c.flash?1.8:1),0,7); cx.fill();
   });
-  if(!reduce) requestAnimationFrame(draw);
+  if(!calm) requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
 
 /* ---------- palabra rotativa ---------- */
 const words = [...document.querySelectorAll('#rotator b')]; let wi = 0;
-if(!reduce) setInterval(() => {
+if(!calm) setInterval(() => {
   const cur = words[wi]; cur.classList.remove('on'); cur.classList.add('out');
   setTimeout(() => cur.classList.remove('out'), 700);
   wi = (wi+1)%words.length; words[wi].classList.add('on');
@@ -480,7 +486,7 @@ function loop(){
   nav.classList.toggle('solid', y > 40);
   requestAnimationFrame(loop);
 }
-if(!reduce) requestAnimationFrame(loop); else addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40)});
+if(!calm) requestAnimationFrame(loop); else addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40)});
 
 /* ---------- puente SVG ---------- */
 const NS = 'http://www.w3.org/2000/svg', svg = $('#bridge');
@@ -536,7 +542,7 @@ function pulseLoop(){
   }
   requestAnimationFrame(pulseLoop);
 }
-if(!reduce) requestAnimationFrame(pulseLoop);
+if(!calm) requestAnimationFrame(pulseLoop);
 
 /* ---------- canchas ---------- */
 $('#courts').innerHTML = SPORTS.map(([n,m,d]) => `
@@ -587,13 +593,13 @@ function setStage(i, user){
   scramble($('#stage-t'), STAGES[i][0]);
   $('#stage-d').textContent = STAGES[i][1];
   clearTimeout(stageTimer);
-  if(!reduce) stageTimer = setTimeout(()=>setStage((stage+1)%4), 4500);
+  if(!calm) stageTimer = setTimeout(()=>setStage((stage+1)%4), 4500);
 }
 
 /* ---------- texto scramble ---------- */
 const GLYPHS = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789#%&';
 function scramble(node, text){
-  if (reduce){ node.textContent = text; return; }
+  if (calm){ node.textContent = text; return; }
   let f = 0; const total = 18;
   clearInterval(node._s);
   node._s = setInterval(()=>{
@@ -682,6 +688,13 @@ $('#copy').addEventListener('click', e => {
     .catch(()=>{ const r = document.createRange(); r.selectNodeContents($('#mail')); getSelection().removeAllRanges(); getSelection().addRange(r); });
 });
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => console.error('Service worker registration failed:', error));
+  });
+}
 </script>
 </body>
 </html>
